@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do Silêncio ao Diálogo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #6B8E7A;
+    --green-dark: #3F6E58;
+    --gold: #C8A951;
+    --gold-light: #E8C96A;
+    --bg: #FAF7F2;
+    --bg-warm: #F5EFE6;
+    --bg-card: #FFFFFF;
+    --text: #2E2E2E;
+    --text-light: #5A5A5A;
+    --text-muted: #888;
+    --border: #E8DDD0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── UTILITIES ─── */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .section { padding: 64px 0; }
+  .section-warm { background: var(--bg-warm); }
+
+  .divider {
+    width: 48px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 32px;
+    opacity: .7;
+  }
+
+  /* ─── FADE IN ANIMATIONS ─── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── HEADER BAND ─── */
+  .top-band {
+    background: var(--green-dark);
+    color: #fff;
+    text-align: center;
+    padding: 10px 24px;
+    font-size: 13px;
+    letter-spacing: .04em;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 500;
+  }
+  .top-band span { color: var(--gold-light); }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--bg);
+    padding: 72px 0 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 500px; height: 500px;
+    background: radial-gradient(ellipse, rgba(107,142,122,.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(200,169,81,.15);
+    border: 1px solid rgba(200,169,81,.4);
+    color: #8B6914;
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+    font-weight: 600;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 2.8rem);
+    font-weight: 500;
+    line-height: 1.3;
+    color: #1E1E1E;
+    margin-bottom: 24px;
+    letter-spacing: -.01em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--green-dark);
+  }
+
+  .hero-sub {
+    font-family: 'Lora', serif;
+    font-size: 1.05rem;
+    color: var(--text-light);
+    line-height: 1.75;
+    max-width: 520px;
+    margin: 0 auto 40px;
+  }
+
+  /* ─── CTA BUTTON ─── */
+  .btn-cta {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--green-dark);
+    color: #fff;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    padding: 18px 28px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: background .25s ease, box-shadow .25s ease, transform .15s ease;
+    box-shadow: 0 4px 20px rgba(63,110,88,.3);
+    line-height: 1.4;
+  }
+
+  .btn-cta:hover {
+    background: #326055;
+    box-shadow: 0 6px 28px rgba(63,110,88,.42);
+    transform: translateY(-1px);
+  }
+
+  .btn-cta span {
+    display: block;
+    font-size: .72rem;
+    font-weight: 400;
+    opacity: .8;
+    text-transform: none;
+    letter-spacing: .02em;
+    margin-top: 4px;
+  }
+
+  .microcopy {
+    text-align: center;
+    font-size: .8rem;
+    color: var(--text-muted);
+    margin-top: 14px;
+    letter-spacing: .02em;
+  }
+  .microcopy::before { content: '🔒 '; }
+
+  /* ─── VSL SECTION ─── */
+  .vsl-wrap {
+    background: #1a1a1a;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    margin-bottom: 48px;
+    box-shadow: 0 8px 40px rgba(0,0,0,.25);
+    position: relative;
+  }
+
+  .vsl-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    gap: 16px;
+    background: linear-gradient(135deg, #1E2D26 0%, #2A3D32 100%);
+    min-height: 220px;
+  }
+
+  .play-btn {
+    width: 72px; height: 72px;
+    background: rgba(200,169,81,.9);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: transform .2s ease, background .2s ease;
+  }
+  .play-btn:hover { transform: scale(1.08); background: var(--gold); }
+  .play-btn svg { width: 28px; height: 28px; fill: #fff; margin-left: 4px; }
+
+  .vsl-placeholder p {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: .95rem;
+    opacity: .75;
+    text-align: center;
+    padding: 0 24px;
+  }
+
+  /* ─── VSL SCRIPT ─── */
+  .script-block {
+    padding: 0 4px;
+  }
+
+  .script-block .line {
+    font-family: 'Lora', serif;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .script-block .line.bold {
+    font-weight: 500;
+    color: var(--text);
+    font-size: 1.1rem;
+  }
+
+  .script-block .line.italic {
+    font-style: italic;
+    color: var(--green-dark);
+  }
+
+  /* ─── DOR SECTION ─── */
+  .dor-section {
+    background: var(--bg-warm);
+    padding: 72px 0;
+    text-align: center;
+  }
+
+  .dor-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 36px;
+    color: #1E1E1E;
+  }
+
+  .dor-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .dor-line {
+    font-family: 'Lora', serif;
+    font-size: 1.05rem;
+    color: var(--text-light);
+    padding: 0 8px;
+    line-height: 1.7;
+  }
+
+  .dor-highlight {
+    background: #fff;
+    border-left: 3px solid var(--gold);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 36px auto;
+    max-width: 480px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  }
+
+  .dor-highlight p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--green-dark);
+    line-height: 1.5;
+  }
+
+  /* ─── MECANISMO ─── */
+  .mecanismo-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.4;
+    margin-bottom: 36px;
+  }
+
+  .check-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-family: 'Lora', serif;
+    font-size: 1.02rem;
+    line-height: 1.6;
+    color: var(--text-light);
+  }
+
+  .check-icon {
+    flex-shrink: 0;
+    width: 26px; height: 26px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .check-icon svg { width: 13px; height: 13px; stroke: #fff; fill: none; stroke-width: 2.5; }
+
+  .mecanismo-callout {
+    background: linear-gradient(135deg, #EAF2EE 0%, #E0EDE6 100%);
+    border: 1px solid rgba(107,142,122,.3);
+    border-radius: 12px;
+    padding: 28px 24px;
+    text-align: center;
+  }
+
+  .mecanismo-callout p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--green-dark);
+    line-height: 1.5;
+  }
+
+  /* ─── DEPOIMENTOS ─── */
+  .testimonials-section {
+    background: var(--bg-warm);
+    padding: 72px 0;
+    text-align: center;
+  }
+
+  .section-label {
+    font-size: .75rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 48px;
+    color: #1E1E1E;
+  }
+
+  .testimonials-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .testimonial-card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 28px 24px;
+    text-align: left;
+    box-shadow: 0 2px 16px rgba(0,0,0,.07);
+    border: 1px solid var(--border);
+  }
+
+  .testimonial-card blockquote {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-light);
+    margin-bottom: 16px;
+    position: relative;
+    padding-left: 20px;
+  }
+
+  .testimonial-card blockquote::before {
+    content: '"';
+    position: absolute;
+    left: 0; top: -4px;
+    font-size: 2rem;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .author-avatar {
+    width: 40px; height: 40px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .author-info strong {
+    display: block;
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .author-info span {
+    font-size: .82rem;
+    color: var(--text-muted);
+  }
+
+  .stars {
+    color: var(--gold);
+    font-size: .85rem;
+    margin-bottom: 4px;
+  }
+
+  /* ─── TRANSFORMAÇÃO ─── */
+  .transform-section {
+    padding: 80px 0;
+    text-align: center;
+    background: linear-gradient(180deg, var(--bg) 0%, #EAF2EE 100%);
+  }
+
+  .transform-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 32px auto;
+    max-width: 440px;
+  }
+
+  .transform-list p {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3.5vw, 1.6rem);
+    font-weight: 400;
+    color: var(--green-dark);
+    line-height: 1.5;
+  }
+
+  .transform-verse {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: .95rem;
+    color: var(--text-muted);
+    margin: 32px auto 0;
+    max-width: 380px;
+    line-height: 1.7;
+  }
+
+  /* ─── URGÊNCIA ─── */
+  .urgencia-section {
+    background: #2A3D32;
+    color: #fff;
+    padding: 72px 0;
+    text-align: center;
+  }
+
+  .urgencia-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 24px;
+    color: #F0EAE0;
+  }
+
+  .urgencia-highlight {
+    background: rgba(200,169,81,.15);
+    border: 1px solid rgba(200,169,81,.35);
+    border-radius: 10px;
+    padding: 24px 20px;
+    margin: 32px auto;
+    max-width: 480px;
+  }
+
+  .urgencia-highlight p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--gold-light);
+    line-height: 1.5;
+  }
+
+  .urgencia-section .body-text {
+    font-family: 'Lora', serif;
+    color: rgba(255,255,255,.75);
+    line-height: 1.8;
+    font-size: 1rem;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  /* ─── PRODUTO ─── */
+  .produto-section {
+    padding: 72px 0;
+    text-align: center;
+  }
+
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 36px 0;
+  }
+
+  .compare-col {
+    border-radius: 12px;
+    padding: 24px 20px;
+    text-align: left;
+  }
+
+  .compare-col.nao {
+    background: #FFF5F5;
+    border: 1px solid #FFCDD2;
+  }
+
+  .compare-col.sim {
+    background: #EAF2EE;
+    border: 1px solid rgba(107,142,122,.3);
+  }
+
+  .compare-col h3 {
+    font-size: .75rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .compare-col.nao h3 { color: #C62828; }
+  .compare-col.sim h3 { color: var(--green-dark); }
+
+  .compare-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: .9rem;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    color: var(--text-light);
+    font-family: 'Source Sans 3', sans-serif;
+  }
+
+  .compare-item .icon { flex-shrink: 0; margin-top: 1px; font-size: 1rem; }
+
+  /* ─── O EBOOK ─── */
+  .ebook-section {
+    background: var(--bg-warm);
+    padding: 72px 0;
+    text-align: center;
+  }
+
+  .ebook-mockup {
+    width: 180px;
+    height: 250px;
+    background: linear-gradient(145deg, #2A3D32 0%, #3F6E58 100%);
+    border-radius: 6px 12px 12px 6px;
+    margin: 0 auto 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    box-shadow: 6px 6px 0 rgba(0,0,0,.12), 12px 12px 0 rgba(0,0,0,.06);
+    position: relative;
+  }
+
+  .ebook-mockup::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 6px;
+    background: rgba(0,0,0,.2);
+    border-radius: 6px 0 0 6px;
+  }
+
+  .ebook-mockup .ebook-title {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .ebook-mockup .ebook-sub {
+    color: rgba(255,255,255,.6);
+    font-size: .7rem;
+    margin-top: 8px;
+    text-align: center;
+    letter-spacing: .06em;
+  }
+
+  .ebook-mockup .ebook-deco {
+    width: 36px; height: 2px;
+    background: var(--gold);
+    margin: 12px 0;
+    opacity: .8;
+  }
+
+  .bonus-list {
+    list-style: none;
+    text-align: left;
+    max-width: 400px;
+    margin: 24px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .bonus-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: .95rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+
+  .bonus-icon { flex-shrink: 0; font-size: 1.1rem; }
+
+  /* ─── CTA FINAL ─── */
+  .cta-final {
+    background: var(--bg-warm);
+    padding: 80px 0;
+    text-align: center;
+  }
+
+  .cta-final h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 12px;
+    color: #1E1E1E;
+  }
+
+  .cta-final h2 em {
+    font-style: italic;
+    color: var(--green-dark);
+  }
+
+  .cta-sub {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    color: var(--text-light);
+    font-size: 1rem;
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+
+  .price-block {
+    margin-bottom: 32px;
+  }
+
+  .price-original {
+    font-size: .88rem;
+    color: var(--text-muted);
+    text-decoration: line-through;
+    margin-bottom: 4px;
+  }
+
+  .price-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    line-height: 1;
+  }
+
+  .price-cents {
+    font-size: 1.4rem;
+    vertical-align: super;
+    font-weight: 400;
+  }
+
+  .price-note {
+    font-size: .82rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  .guarantee {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+    padding: 16px 20px;
+    background: rgba(107,142,122,.1);
+    border: 1px solid rgba(107,142,122,.2);
+    border-radius: 10px;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .guarantee-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+  }
+
+  .guarantee p {
+    font-size: .88rem;
+    color: var(--text-light);
+    text-align: left;
+    line-height: 1.5;
+  }
+
+  .guarantee strong {
+    color: var(--green-dark);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #1a1a1a;
+    color: rgba(255,255,255,.5);
+    text-align: center;
+    padding: 32px 24px;
+    font-size: .8rem;
+    line-height: 1.8;
+  }
+
+  footer a { color: rgba(255,255,255,.6); text-decoration: none; }
+
+  /* ─── FLOATING CTA ─── */
+  .floating-cta {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--green-dark);
+    padding: 14px 24px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 -4px 20px rgba(0,0,0,.15);
+    transform: translateY(100%);
+    transition: transform .4s ease;
+  }
+
+  .floating-cta.show { transform: translateY(0); }
+
+  .floating-cta-text {
+    color: rgba(255,255,255,.85);
+    font-size: .82rem;
+    line-height: 1.3;
+  }
+
+  .floating-cta-text strong {
+    display: block;
+    color: #fff;
+    font-size: .95rem;
+  }
+
+  .floating-btn {
+    background: var(--gold);
+    color: #1a1a1a;
+    font-weight: 700;
+    font-size: .82rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    padding: 12px 20px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .2s ease;
+    text-decoration: none;
+  }
+
+  .floating-btn:hover { background: var(--gold-light); }
+
+  /* ─── SCROLL ORNAMENT ─── */
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    opacity: .5;
+    font-size: 1.4rem;
+    padding: 16px 0;
+    letter-spacing: .3em;
+  }
+
+  @media (max-width: 480px) {
+    .compare-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 1.75rem; }
+    .section { padding: 52px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAND -->
+<div class="top-band">
+  ✦ <span>Oferta especial por tempo limitado</span> — Acesso imediato após o pagamento ✦
+</div>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge fade-in">Guia de Reconciliação Familiar</div>
+
+    <h1 class="fade-in">
+      Seu filho está vivo…<br>
+      <em>Mas parece que você o perdeu.</em>
+    </h1>
+
+    <div class="divider"></div>
+
+    <p class="hero-sub fade-in">
+      Reconstrua a conexão emocional antes que o silêncio se torne permanente.
+      Um guia prático com atividades diárias para restaurar proximidade, diálogo e vínculo verdadeiro.
+    </p>
+
+    <a href="#cta-final" class="btn-cta fade-in">
+      👉 QUERO RECONSTRUIR MINHA RELAÇÃO AGORA
+      <span>Acesso imediato • Garantia de 7 dias</span>
+    </a>
+
+    <p class="microcopy">Pagamento 100% seguro e criptografado</p>
+  </div>
+</section>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<!-- ═══════════════════════ VSL ═══════════════════════ -->
+<section class="section">
+  <div class="container">
+
+    <div class="vsl-wrap fade-in">
+      <div class="vsl-placeholder">
+        <div class="play-btn">
+          <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+        <p>Assista ao vídeo e descubra como restaurar o vínculo com seu filho</p>
+      </div>
+    </div>
+
+    <!-- Roteiro VSL -->
+    <div class="script-block">
+      <p class="line fade-in">Há quanto tempo você não recebe uma ligação do seu filho?</p>
+      <p class="line fade-in">Quanto tempo faz que vocês não conversam de verdade…</p>
+      <p class="line bold fade-in">…não aquela conversa superficial de protocolo,<br>mas uma conversa com alma?</p>
+      <p class="line fade-in">Se você está assistindo isso,<br>é porque sente aquela dor silenciosa.</p>
+      <p class="line fade-in">A dor de ver seu filho crescido,<br>construindo uma vida própria…</p>
+      <p class="line bold fade-in">…mas sentindo que você ficou de fora.</p>
+      <p class="line italic fade-in">"Como isso aconteceu? Onde eu errei?"</p>
+      <p class="line fade-in">Talvez você já tenha tentado se aproximar.<br>Talvez tenha esperado o momento certo.</p>
+      <p class="line fade-in">Talvez tenha até orado,<br>pedindo a Deus que restaurasse essa relação.</p>
+      <p class="line bold fade-in">E o silêncio continua.</p>
+      <p class="line fade-in">Mas eu preciso te dizer algo importante hoje:</p>
+      <p class="line italic fade-in">A distância que você sente não é o fim desta história.</p>
+      <p class="line fade-in">É apenas onde ela está agora.<br>E ela pode mudar — se você souber como agir.</p>
+      <p class="line bold fade-in">Não com pressão. Não com cobrança.<br>Mas com postura, com presença e com amor maduro.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════ DOR ═══════════════════════ -->
+<section class="dor-section">
+  <div class="container">
+
+    <h2 class="fade-in">
+      Você reconhece alguma<br>dessas situações?
+    </h2>
+
+    <div class="divider"></div>
+
+    <div class="dor-lines">
+      <p class="dor-line fade-in">Você tenta ligar, mas a conversa nunca vai fundo.</p>
+      <p class="dor-line fade-in">Você sente que diz a coisa errada na hora errada.</p>
+      <p class="dor-line fade-in">Você percebe que ele ou ela evita certos assuntos com você.</p>
+      <p class="dor-line fade-in">Você não sabe mais como se aproximar sem parecer invasivo.</p>
+      <p class="dor-line fade-in">As visitas são raras — e quando acontecem, são formais.</p>
+      <p class="dor-line fade-in">Você ama, mas não sabe mais como demonstrar.</p>
+      <p class="dor-line fade-in">Você sente que o seu filho cresceu e ficou distante — e não sabe o que fazer.</p>
+    </div>
+
+    <div class="dor-highlight fade-in">
+      <p>"Eu amo, mas não consigo me conectar."</p>
+    </div>
+
+    <p class="dor-line fade-in" style="max-width:520px; margin: 0 auto;">
+      Se você sentiu isso em algum momento, saiba: você não está sozinho(a). E esse guia foi escrito para você.
+    </p>
+
+  </div>
+</section>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<!-- ═══════════════════════ MECANISMO ═══════════════════════ -->
+<section class="section">
+  <div class="container">
+
+    <p class="section-label text-center" style="text-align:center">O mecanismo único</p>
+
+    <h2 class="mecanismo-title fade-in">
+      A reconexão não começa<br>com conversa.<br>
+      <span style="font-style:italic; color:var(--green-dark)">Começa com postura.</span>
+    </h2>
+
+    <div class="divider"></div>
+
+    <p style="text-align:center; font-family:'Lora',serif; color:var(--text-light); margin-bottom:36px; line-height:1.8;" class="fade-in">
+      Antes de dizer qualquer palavra,<br>
+      é preciso criar as condições internas para o diálogo acontecer.<br>
+      Esse guia te ensina exatamente como fazer isso.
+    </p>
+
+    <ul class="check-list">
+      <li class="fade-in">
+        <span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <span>Como parar de agir no modo autoridade — e começar a agir no modo conexão</span>
+      </li>
+      <li class="fade-in">
+        <span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <span>Como escutar sem se defender — mesmo quando as palavras doem</span>
+      </li>
+      <li class="fade-in">
+        <span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <span>Como pedir perdão com dignidade — mesmo depois de muitos anos</span>
+      </li>
+      <li class="fade-in">
+        <span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <span>Como se aproximar sem invadir — respeitando o espaço do seu filho adulto</span>
+      </li>
+      <li class="fade-in">
+        <span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <span>Como amar sem tentar corrigir — porque amor maduro não exige mudança imediata</span>
+      </li>
+    </ul>
+
+    <div class="mecanismo-callout fade-in">
+      <p>Quando há segurança…<br>o diálogo volta.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════ DEPOIMENTOS ═══════════════════════ -->
+<section class="testimonials-section">
+  <div class="container">
+
+    <p class="section-label fade-in">Histórias reais</p>
+    <h2 class="section-title fade-in">
+      O que dizem quem<br>já deu o primeiro passo
+    </h2>
+
+    <div class="testimonials-stack">
+
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <blockquote>
+          Eu tinha desistido. Achava que minha filha nunca mais se abriria comigo.
+          Depois de aplicar as primeiras práticas do guia, ela me ligou espontaneamente pela primeira vez em dois anos.
+          Chorei muito. De gratidão.
+        </blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">M</div>
+          <div class="author-info">
+            <strong>Maria Aparecida</strong>
+            <span>63 anos, Belo Horizonte</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <blockquote>
+          Como pai, eu sempre achei que mostrar autoridade era demonstrar amor.
+          Esse guia me abriu os olhos de uma forma que nenhum sermão conseguiu.
+          Meu filho e eu estamos nos falando de novo. Com profundidade.
+        </blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">J</div>
+          <div class="author-info">
+            <strong>José Roberto</strong>
+            <span>58 anos, São Paulo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <blockquote>
+          O que me surpreendeu foi a leveza. Não é um livro pesado, cheio de teoria.
+          É prático, gentil, e parece que alguém que te ama escreveu cada página para você.
+          Recomendo de coração.
+        </blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">A</div>
+          <div class="author-info">
+            <strong>Ana Cristina</strong>
+            <span>55 anos, Curitiba</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════ TRANSFORMAÇÃO ═══════════════════════ -->
+<section class="transform-section">
+  <div class="container">
+
+    <p class="section-label fade-in" style="text-align:center">O que você vai encontrar</p>
+    <h2 class="section-title fade-in">Um caminho de regresso</h2>
+
+    <div class="divider"></div>
+
+    <p style="font-family:'Lora',serif; color:var(--text-light); text-align:center; line-height:1.8; max-width:480px; margin:0 auto 32px;" class="fade-in">
+      Ao longo das páginas deste guia, você vai aprender a reconstruir essa relação…
+    </p>
+
+    <div class="transform-list">
+      <p class="fade-in">Com maturidade.</p>
+      <p class="fade-in">Com paz.</p>
+      <p class="fade-in">Com Deus conduzindo<br>a reconciliação.</p>
+    </div>
+
+    <p class="transform-verse fade-in">
+      "Restaurar não é apagar o passado.<br>
+      É escolher um futuro diferente —<br>juntos."
+    </p>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════ URGÊNCIA ═══════════════════════ -->
+<section class="urgencia-section">
+  <div class="container">
+
+    <h2 class="fade-in">
+      Quanto mais você espera,<br>
+      mais difícil fica.
+    </h2>
+
+    <div class="urgencia-highlight fade-in">
+      <p>O tempo não cura silêncio.<br>Ele aprofunda.</p>
+    </div>
+
+    <p class="body-text fade-in">
+      Cada ano que passa sem movimento genuíno de sua parte
+      solidifica a distância como "normal" na percepção do seu filho.
+      O que hoje é distância pode se tornar, com o tempo, indiferença.
+      <br><br>
+      Mas hoje ainda há abertura. Ainda há amor lá dentro.
+      Basta saber como alcançar.
+    </p>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════ PRODUTO ═══════════════════════ -->
+<section class="produto-section">
+  <div class="container">
+
+    <p class="section-label fade-in" style="text-align:center">Entenda o que é este guia</p>
+    <h2 class="section-title fade-in">Isso é diferente de tudo<br>que você já viu</h2>
+
+    <div class="compare-grid fade-in">
+      <div class="compare-col nao">
+        <h3>❌ Não é…</h3>
+        <div class="compare-item"><span class="icon">✗</span><span>Um livro de psicologia com jargões difíceis</span></div>
+        <div class="compare-item"><span class="icon">✗</span><span>Um guia que culpa os pais</span></div>
+        <div class="compare-item"><span class="icon">✗</span><span>Uma lista de técnicas manipuladoras</span></div>
+        <div class="compare-item"><span class="icon">✗</span><span>Promessa de resultado da noite para o dia</span></div>
+      </div>
+      <div class="compare-col sim">
+        <h3>✔ É…</h3>
+        <div class="compare-item"><span class="icon">✓</span><span>Um guia prático com atividades diárias</span></div>
+        <div class="compare-item"><span class="icon">✓</span><span>Linguagem simples, acolhedora e respeitosa</span></div>
+        <div class="compare-item"><span class="icon">✓</span><span>Baseado em princípios bíblicos e emocionais</span></div>
+        <div class="compare-item"><span class="icon">✓</span><span>Um convite ao amor maduro e à reconciliação</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════ EBOOK MOCKUP ═══════════════════════ -->
+<section class="ebook-section">
+  <div class="container">
+
+    <div class="ebook-mockup fade-in">
+      <div class="ebook-title">Do Silêncio<br>ao Diálogo</div>
+      <div class="ebook-deco"></div>
+      <div class="ebook-sub">GUIA DE RECONCILIAÇÃO<br>FAMILIAR</div>
+    </div>
+
+    <h2 class="section-title fade-in">O que está incluído</h2>
+
+    <ul class="bonus-list">
+      <li class="fade-in">
+        <span class="bonus-icon">📖</span>
+        <span><strong>Ebook principal</strong> — Leitura guiada, capítulo por capítulo, com reflexões e atividades</span>
+      </li>
+      <li class="fade-in">
+        <span class="bonus-icon">🗓</span>
+        <span><strong>Diário de Reconexão (bônus)</strong> — 30 dias de ações práticas e intencionais</span>
+      </li>
+      <li class="fade-in">
+        <span class="bonus-icon">🙏</span>
+        <span><strong>Orações de Reconciliação (bônus)</strong> — Para cada etapa do processo</span>
+      </li>
+      <li class="fade-in">
+        <span class="bonus-icon">📱</span>
+        <span><strong>Acesso em qualquer dispositivo</strong> — Celular, tablet ou computador</span>
+      </li>
+    </ul>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════ CTA FINAL ═══════════════════════ -->
+<section class="cta-final" id="cta-final">
+  <div class="container">
+
+    <p class="section-label fade-in" style="text-align:center">Sua decisão</p>
+
+    <h2 class="fade-in">
+      Você pode continuar<br>esperando…<br>
+      <em>Ou pode começar a<br>reconstruir hoje.</em>
+    </h2>
+
+    <p class="cta-sub fade-in">
+      Sua relação ainda pode florescer.<br>
+      Nunca é tarde para recomeçar.<br>
+      Deus restaura o que parecia perdido.
+    </p>
+
+    <div class="price-block fade-in">
+      <p class="price-original">De R$ 97,00</p>
+      <p class="price-main">
+        <span class="price-cents">R$</span>27<span style="font-size:1.8rem">,90</span>
+      </p>
+      <p class="price-note">Pagamento único • Acesso vitalício</p>
+    </div>
+
+    <a href="#" class="btn-cta fade-in" style="max-width:540px; font-size:1.05rem; padding:20px 28px;">
+      👉 QUERO RECONSTRUIR MINHA RELAÇÃO AGORA
+      <span>Clique e garanta acesso imediato</span>
+    </a>
+
+    <p class="microcopy" style="margin-top:16px;">Pagamento seguro • Acesso imediato • Garantia de 7 dias</p>
+
+    <div class="guarantee fade-in">
+      <span class="guarantee-icon">🛡️</span>
+      <p>
+        <strong>Garantia incondicional de 7 dias.</strong>
+        Se por qualquer motivo você não ficar satisfeito, devolvemos 100% do seu investimento. Sem perguntas.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer>
+  <p>© 2025 Do Silêncio ao Diálogo — Todos os direitos reservados</p>
+  <p style="margin-top:8px;">
+    <a href="#">Política de Privacidade</a> &nbsp;·&nbsp;
+    <a href="#">Termos de Uso</a> &nbsp;·&nbsp;
+    <a href="#">Contato</a>
+  </p>
+  <p style="margin-top:16px; font-size:.72rem; opacity:.6; max-width:480px; margin-left:auto; margin-right:auto; line-height:1.6;">
+    Este produto é um ebook digital. Os resultados podem variar de pessoa para pessoa.
+    O conteúdo não substitui acompanhamento psicológico ou terapêutico profissional.
+  </p>
+</footer>
+
+<!-- ═══════════════════════ FLOATING CTA ═══════════════════════ -->
+<div class="floating-cta" id="floatingCta">
+  <div class="floating-cta-text">
+    <strong>Do Silêncio ao Diálogo</strong>
+    Por apenas R$27,90
+  </div>
+  <a href="#cta-final" class="floating-btn">QUERO AGORA</a>
+</div>
+
+<!-- ═══════════════════════ SCRIPTS ═══════════════════════ -->
+<script>
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Floating CTA
+  const hero = document.querySelector('.hero');
+  const floatingCta = document.getElementById('floatingCta');
+
+  const heroObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) {
+        floatingCta.classList.add('show');
+      } else {
+        floatingCta.classList.remove('show');
+      }
+    });
+  }, { threshold: 0 });
+
+  heroObserver.observe(hero);
+
+  // Check if CTA final is visible — hide floating btn then
+  const ctaFinal = document.getElementById('cta-final');
+  const ctaObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        floatingCta.classList.remove('show');
+      }
+    });
+  }, { threshold: 0.3 });
+  ctaObserver.observe(ctaFinal);
+
+  // Smooth scroll for CTA buttons
+  document.querySelectorAll('a[href="#cta-final"]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      document.getElementById('cta-final').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
